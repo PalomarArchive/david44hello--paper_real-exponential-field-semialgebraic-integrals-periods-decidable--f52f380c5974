@@ -1,0 +1,36 @@
+/- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE. -/
+module
+import RealPeriodDecidability.Paper.Statements
+import RegistrySolution
+
+#print axioms RealPeriodDecidability.discrepancy_omega_eq_nabla
+#print axioms RealPeriodDecidability.transversality_tangent_sum_and_realification
+#print axioms RealPeriodDecidability.maurer_cartan_bracket_closure
+#print axioms RealPeriodDecidability.lem_3_1_transversality
+#print axioms RealPeriodDecidability.derivation_ideal_stabilizes
+#print axioms RealPeriodDecidability.contraction_unique_zero_and_witness_sound
+#print axioms RealPeriodDecidability.gap_to_decision
+#print axioms RealPeriodDecidability.prop_4_1_sample_eq_computable
+#print axioms RealPeriodDecidability.thm_2_1_precision_computable
+#print axioms RealPeriodDecidability.thm_1_3_restricted_computable
+#print axioms RealPeriodDecidability.commuting_nilpotent_product_zero
+#print axioms RealPeriodDecidability.prop_5_1_euler_sylvester_recursion
+#print axioms RealPeriodDecidability.picard_tail_bound
+#print axioms RealPeriodDecidability.cauchy_margin_and_stereographic_torus
+#print axioms RealPeriodDecidability.subdivision_enclosure_width
+#print axioms RealPeriodDecidability.thm_5_3_approx_oracle_re
+#print axioms RealPeriodDecidability.exp_growth_scheme_and_restricted_log
+#print axioms RealPeriodDecidability.thm_1_4_exp_computable
+#print axioms RealPeriodDecidability.orthant_integral_diverges_iff
+#print axioms RealPeriodDecidability.lem_6_1_snc_strat_semialg
+#print axioms RealPeriodDecidability.sos_polar_zero_iff_and_suspension_codim
+#print axioms RealPeriodDecidability.rotated_sector_cover_and_arg_plus
+#print axioms RealPeriodDecidability.thm_1_5_and_6_4_kz_computable
+#print axioms RealPeriodDecidability.neg_integral_literal_iff
+#print axioms RealPeriodDecidability.thm_1_6_effective_model_completeness
+#print axioms RealPeriodDecidability.elementary_trig_and_log_identities
+#print axioms RealPeriodDecidability.abel_defect_uniform_bound
+#print axioms RealPeriodDecidability.hypergeom_beta_shift_and_gap_liminf
+#print axioms RealPeriodDecidability.polylog_series_identities
+#print axioms RealPeriodDecidability.thm_1_7_special_functions_computable
+#print axioms ChartIdentity.computable_chart_identity

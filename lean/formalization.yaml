@@ -1,0 +1,124 @@
+version: v0.4
+project:
+  name: A computable single-sample test for identities on differential charts
+  description: >-
+    Lean proves a Turing-computable reduction of a polynomial identity on
+    a connected differential chart to one polynomial equality at any marked
+    sample. The compiler uses integer polynomial codes for the vector fields
+    and the test, without inspecting the solution or the sample. A computable
+    cutoff for all mixed derivatives depends only on the state dimension and
+    written degree bounds. The fields need not commute. At a fixed sample
+    state, a computable decision procedure exists exactly when integer
+    polynomial equality at that state is decidable. At the zero state
+    decidability is unconditional. This supplements the chosen-patch test
+    in section 4.1 of the paper.
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math.LO, math.CA, math.AC]
+  msc2020: [03F60, 12H05, 03D20]
+sources:
+- title: The Real Exponential Field Expanded by Semialgebraic Integrals and Restricted Periods Is Decidable
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25163620
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25163620
+  relationship: adapts
+  note: >-
+    Version 1.01, Theorem 2.1 and section 4.1. This supplement treats
+    the identity test on a given differential patch. It supplies a uniform
+    degree-based stopping rule and uses propagation by a differential
+    inequality in place of analyticity.
+- title: Effective Zilber–Pink for mixed Shimura varieties
+  authors: [OpenAI]
+  id: openai/math@0a7d702ba75db81ba09de7600adeefcd637588c1
+  type: paper
+  location: https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Effective-Zilber-Pink-for-mixed-Shimura-varieties-December-11-2026/paper.pdf
+  relationship: background
+  note: >-
+    Section 17.3 is credited in section 4.1 of the source paper for
+    the differential ideal argument.
+- title: Characterizing decidability in a quasianalytic setting
+  authors: [D. J. Miller]
+  id: arXiv:1008.2789
+  type: paper
+  location: https://arxiv.org/abs/1008.2789
+  relationship: background
+  note: Theorem 16.1 motivates the precision problem.
+related_formalizations:
+- id: https://github.com/david44hello/paper_morton-silverman-projective-plane-dynamical-lang/blob/aee9c8771daeb82417fcd9bbbe517233562679cd/lean/RegistrySolution.lean
+  relationship: adapts
+  note: >-
+    The proof adapts the least graded lexicographic leading monomial
+    argument in UniformLang.fresh and the compactness argument in
+    UniformLang.terminates. Here the generators are all mixed derivative
+    words with linear degree growth. The compiler computes a cutoff by
+    searching finite lists of exponent sequences.
+status:
+  completeness: partial
+  scope: >-
+    ChartIdentity.computable_chart_identity is the only comparison.
+    It proves the reduction, the equivalence of decision procedures at
+    each fixed state and decidability at zero. The independent statement
+    module contains one deliberate comparison placeholder. RegistrySolution
+    and the supporting library contain no open proofs or custom axioms.
+    Thirty supporting declarations, including conditional deductions
+    about first-order theories, are outside the comparison.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    tool_setup: >-
+      Under the author's direction, OpenAI Codex developed the compiler,
+      differential closure and propagation proofs and the package. Google
+      Gemini developed the supporting library. Separate OpenAI Codex and
+      Google Gemini sessions checked the statement and scope independently
+      of the authoring sessions. No human proof review is claimed.
+fidelity:
+  divergences: >-
+    The input is a finite polynomial system in a fixed state and base
+    dimension. The reduction is uniform in all its coefficients and
+    degrees. The real solution and its continuous nonzero scalar rate are
+    semantic conditions. The theorem makes no decision about existence
+    of a solution or validity of a proposed chart. It does not find a
+    sample on an unknown implicit graph, decide arbitrary period constants,
+    implement geometric chart construction, or prove first-order
+    decidability of the full expansions. No efficiency estimate is claimed.
+review:
+  status: agent-reviewed
+  reviewers:
+  - OpenAI Codex
+  - Google Gemini
+  notes: >-
+    Independent sessions checked the computability claims, the two
+    directions of the identity test, the hypotheses on solutions and
+    the distinction from the full precision and first-order problems.
+alignment:
+  namespace: ChartIdentity
+  statements:
+  - source: >-
+      For each state dimension n there is a Turing-computable cutoff
+      on pairs of natural numbers. For each base dimension s there is
+      a Turing-computable compiler on lists of signed monomials encoding
+      s integer polynomial vector fields F_j on n coordinates and an
+      integer test polynomial P. Apply the cutoff to the maximum written
+      monomial lengths of P and of the fields. Start with P and at each
+      step retain the list and append every derivative of its members
+      under each F_j. At the cutoff the generated ideal over the reals
+      is closed under every specified derivation. The compiler outputs
+      the sum of the squares of the list with repetitions. Let y be
+      continuous on a connected open real patch U with a marked point
+      a and a continuous nowhere-zero real rate r. Suppose that along
+      every line with direction v, at every parameter with point x in U,
+      the derivative of y is r(x) times the sum of v_j F_j(y(x)).
+      The output vanishes at y(a) exactly when P vanishes on y(U).
+      For each fixed b, a total computable Boolean procedure on the codes
+      correct for all such solutions with y(a) = b exists exactly when
+      vanishing of integer polynomials at b is a computable predicate.
+      Such a procedure exists at b = 0.
+    lean: ChartIdentity.computable_chart_identity
+    module: RegistryChallenge
+    status: proved
