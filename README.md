@@ -4,7 +4,7 @@
 
 **Preprint links:**
 - Zenodo DOI (all versions): https://doi.org/10.5281/zenodo.25163620 (v1.01: https://doi.org/10.5281/zenodo.25163621)
-- Hexagon: https://hexagonmath.org/works/2612.01788 (`hexagon:2612.01788`)
+- Hexagon: https://hexagonmath.org/2612.01788 (`hexagon:2612.01788`)
 
 ## Abstract
 
